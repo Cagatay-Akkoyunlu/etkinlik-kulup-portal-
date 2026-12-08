@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Üyelik ve Favoriler | Etkinlik ve Kulüp Portalı</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div id="logo">ÜniPortal</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="etkinlikler.html">Etkinlikler</a></li>
+        <li><a href="uyelik.html" class="active">Üyelik ve Favoriler</a></li>
+        <li><button id="theme-toggle" class="theme-btn">Karanlık Tema</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Favori Etkinliklerim</h2>
+      <div id="favorites-container" class="card-grid"></div>
+    </section>
+
+    <section>
+      <h2>Kulüp Üyelik Başvuru Formu</h2>
+      <form id="membership-form">
+        <div class="form-group">
+          <label for="fullname">Ad Soyad:</label>
+          <input type="text" id="fullname" required>
+        </div>
+        <div class="form-group">
+          <label for="student-id">Öğrenci Numarası (9 Haneli):</label>
+          <input type="text" id="student-id" required>
+        </div>
+        <div class="form-group">
+          <label for="email">E-posta Adresi:</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+          <label for="club-select">Katılmak İstediğiniz Kulüp:</label>
+          <select id="club-select">
+            <option value="Bilişim Kulübü">Bilişim Kulübü</option>
+            <option value="Sinema Kulübü">Sinema Kulübü</option>
+            <option value="Müzik Kulübü">Müzik Kulübü</option>
+            <option value="Strateji ve Zeka Kulübü">Strateji ve Zeka Kulübü</option>
+          </select>
+        </div>
+        <button type="submit" class="btn">Başvuruyu Gönder</button>
+        <p id="form-feedback" class="form-message"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 ÜniPortal - Web Tasarımı ve Programlama I Dönem Projesi</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

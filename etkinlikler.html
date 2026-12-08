@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etkinlikler | Etkinlik ve Kulüp Portalı</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div id="logo">ÜniPortal</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="etkinlikler.html" class="active">Etkinlikler</a></li>
+        <li><a href="uyelik.html">Üyelik ve Favoriler</a></li>
+        <li><button id="theme-toggle" class="theme-btn">Karanlık Tema</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>Tüm Kulüp Etkinlikleri</h1>
+      <div class="filter-bar">
+        <select id="category-filter" aria-label="Kategori Seçimi">
+          <option value="Tümü">Tüm Kategoriler</option>
+          <option value="Teknoloji">Teknoloji</option>
+          <option value="Sanat">Sanat</option>
+          <option value="Spor">Spor</option>
+        </select>
+        <input type="text" id="search-input" placeholder="Etkinlik veya kulüp ara..." aria-label="Etkinlik Arama">
+      </div>
+      <p id="status-message"></p>
+      <div id="events-container" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 ÜniPortal - Web Tasarımı ve Programlama I Dönem Projesi</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

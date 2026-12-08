@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "title": "Yapay Zeka ve Gelecek Zirvesi",
+    "club": "Bilişim Kulübü",
+    "category": "Teknoloji",
+    "date": "2026-12-15",
+    "location": "A Blok Konferans Salonu",
+    "capacity": 120
+  },
+  {
+    "id": 2,
+    "title": "Kısa Film Gösterimi ve Söyleşi",
+    "club": "Sinema Kulübü",
+    "category": "Sanat",
+    "date": "2026-12-18",
+    "location": "Cep Sineması",
+    "capacity": 60
+  },
+  {
+    "id": 3,
+    "title": "Kampüs Satranç Turnuvası",
+    "club": "Strateji ve Zeka Kulübü",
+    "category": "Spor",
+    "date": "2026-12-20",
+    "location": "Öğrenci Merkezi",
+    "capacity": 40
+  },
+  {
+    "id": 4,
+    "title": "Web Tasarımı Atölyesi",
+    "club": "Yazılım Topluluğu",
+    "category": "Teknoloji",
+    "date": "2026-12-22",
+    "location": "Bilgisayar Lab 2",
+    "capacity": 35
+  },
+  {
+    "id": 5,
+    "title": "Kış Konseri: Akustik Gece",
+    "club": "Müzik Kulübü",
+    "category": "Sanat",
+    "date": "2026-12-25",
+    "location": "Ana Salon",
+    "capacity": 200
+  }
+]
