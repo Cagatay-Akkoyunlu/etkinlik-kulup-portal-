@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÜniPortal | Etkinlik ve Kulüp Portalı</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-primary: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-light: #dbeafe;
+            --border-color: #e2e8f0;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --error-bg: #fee2e2;
+            --error-text: #991b1b;
+            --warning-bg: #fef9c3;
+            --warning-text: #854d0e;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --transition: all 0.25s ease;
+        }
+
+        body.dark-mode {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --accent-primary: #3b82f6;
+            --accent-hover: #60a5fa;
+            --accent-light: rgba(59, 130, 246, 0.2);
+            --border-color: #334155;
+            --success-bg: rgba(22, 101, 52, 0.3);
+            --success-text: #86efac;
+            --error-bg: rgba(153, 27, 27, 0.3);
+            --error-text: #fca5a5;
+            --warning-bg: rgba(133, 77, 14, 0.3);
+            --warning-text: #fde047;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.45);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--text-primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        #main-header {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 0.6rem 1rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .nav-btn.active {
+            background-color: var(--accent-light);
+            color: var(--accent-primary);
+        }
+
+        .fav-badge {
+            background-color: var(--accent-primary);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.1rem 0.45rem;
+            border-radius: 999px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .theme-toggle {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.5rem 0.75rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .hamburger {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.45rem 0.65rem;
+            border-radius: var(--radius-sm);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            margin-bottom: 1.75rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.75rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--accent-primary), #4f46e5);
+            color: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-content {
+            flex: 1.2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            color: #ffffff;
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.4rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-white {
+            background-color: #ffffff;
+            color: var(--accent-primary);
+        }
+
+        .btn-white:hover {
+            background-color: #f1f5f9;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-white {
+            background-color: transparent;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-outline-white:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .hero-visual {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+        }
+
+        .clubs-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .club-card {
+            flex: 1 1 300px;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .club-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-primary);
+        }
+
+        .club-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            background-color: var(--accent-light);
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .club-card h3 {
+            font-size: 1.2rem;
+        }
+
+        .club-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        .club-meta {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .media-showcase {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
+            margin-bottom: 3rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .media-info {
+            flex: 1 1 300px;
+        }
+
+        .media-info h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .media-info p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .media-player {
+            flex: 1 1 320px;
+            background-color: #0f172a;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 16 / 9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .table-wrapper {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow-x: auto;
+            box-shadow: var(--shadow-sm);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 600px;
+        }
+
+        thead {
+            background-color: var(--bg-tertiary);
+        }
+
+        th, td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        th {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        tbody tr:hover {
+            background-color: var(--bg-tertiary);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-open {
+            background-color: var(--success-bg);
+            color: var(--success-text);
+        }
+
+        .status-soon {
+            background-color: var(--warning-bg);
+            color: var(--warning-text);
+        }
+
+        .filter-bar {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .category-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        .filter-btn.active {
+            background-color: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: #ffffff;
+        }
+
+        .search-box {
+            flex: 1 1 240px;
+            max-width: 320px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .events-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .event-card {
+            flex: 1 1 320px;
+            max-width: calc(33.333% - 1rem);
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .event-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .event-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: var(--bg-tertiary);
+        }
+
+        .event-body {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 0.6rem;
+        }
+
+        .event-category {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            letter-spacing: 0.5px;
+        }
+
+        .event-title {
+            font-size: 1.15rem;
+        }
+
+        .event-meta {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .event-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            flex: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-fav {
+            width: 100%;
+            padding: 0.65rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--accent-primary);
+            background-color: transparent;
+            color: var(--accent-primary);
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-fav:hover {
+            background-color: var(--accent-light);
+        }
+
+        .btn-fav.is-fav {
+            background-color: var(--accent-primary);
+            color: #ffffff;
+        }
+
+        .portal-split {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .favorites-panel, .form-panel {
+            flex: 1 1 380px;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .favorites-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .fav-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+        }
+
+        .fav-item-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .fav-item-info span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .btn-remove {
+            background-color: var(--error-bg);
+            color: var(--error-text);
+            border: none;
+            padding: 0.45rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1.15rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--accent-primary);
+            color: #ffffff;
+            padding: 0.85rem;
+            font-size: 1rem;
+            justify-content: center;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .form-feedback {
+            margin-top: 1rem;
+            padding: 0.9rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.92rem;
+            font-weight: 500;
+            display: none;
+        }
+
+        .form-feedback.error {
+            display: block;
+            background-color: var(--error-bg);
+            color: var(--error-text);
+        }
+
+        .form-feedback.success {
+            display: block;
+            background-color: var(--success-bg);
+            color: var(--success-text);
+        }
+
+        footer {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 1.75rem 1.5rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        @media (max-width: 960px) {
+            .event-card {
+                max-width: calc(50% - 0.75rem);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--bg-secondary);
+                border-bottom: 1px solid var(--border-color);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: var(--shadow-md);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-btn {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .hero {
+                flex-direction: column;
+                padding: 1.75rem;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .event-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="nav-container">
+            <a href="#ana-sayfa" class="logo" onclick="navigateTo('ana-sayfa')">
+                <span>🎓</span> ÜniPortal
+            </a>
+
+            <nav aria-label="Ana Menü">
+                <ul class="nav-links" id="nav-links">
+                    <li>
+                        <button class="nav-btn active" data-target="ana-sayfa" onclick="navigateTo('ana-sayfa')">
+                            Ana Sayfa
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-btn" data-target="etkinlikler" onclick="navigateTo('etkinlikler')">
+                            Etkinlikler
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-btn" data-target="uyelik" onclick="navigateTo('uyelik')">
+                            Üyelik & Favoriler <span class="fav-badge" id="nav-fav-count">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Tema Değiştir" title="Aydınlık / Karanlık Mod">
+                    🌙
+                </button>
+                <button class="hamburger" id="hamburger-btn" aria-label="Menüyü Aç/Kapat">
+                    ☰
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="ana-sayfa" class="page-section active" aria-labelledby="hero-title">
+            <article class="hero">
+                <div class="hero-content">
+                    <span class="hero-badge">2026-2027 Akademik Yılı</span>
+                    <h1 id="hero-title">Kampüs Hayatını Keşfet, Kulüplere Katıl!</h1>
+                    <p>
+                        Üniversitemizin aktif öğrenci kulüplerini tanıyın, yaklaşan teknoloji, sanat ve doğa etkinliklerini
+                        takip edin, favorilerinizi kaydedin ve tek tıkla kulüp üyeliği başvurusu yapın.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-white" onclick="navigateTo('etkinlikler')">
+                            Etkinlikleri İncele →
+                        </button>
+                        <button class="btn btn-outline-white" onclick="navigateTo('uyelik')">
+                            Kulübe Üye Ol
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <svg width="240" height="190" viewBox="0 0 240 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Üniversite kulüpleri ve etkinlik illüstrasyonu">
+                        <rect x="20" y="25" width="200" height="140" rx="16" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+                        <circle cx="75" cy="75" r="22" fill="#FDE047"/>
+                        <rect x="115" y="58" width="80" height="14" rx="7" fill="#FFFFFF"/>
+                        <rect x="115" y="82" width="55" height="10" rx="5" fill="rgba(255,255,255,0.7)"/>
+                        <rect x="45" y="118" width="150" height="26" rx="8" fill="rgba(255,255,255,0.25)"/>
+                        <circle cx="65" cy="131" r="6" fill="#86EFAC"/>
+                        <rect x="80" y="127" width="95" height="8" rx="4" fill="#FFFFFF"/>
+                    </svg>
+                </div>
+            </article>
+
+            <div class="section-header">
+                <h2>Öne Çıkan Öğrenci Kulüpleri</h2>
+                <p>İlgi alanına uygun kulübü seçerek sosyal ve akademik gelişimine katkıda bulun.</p>
+            </div>
+
+            <div class="clubs-grid">
+                <article class="club-card">
+                    <div class="club-icon">💻</div>
+                    <h3>Yazılım ve Yapay Zeka Kulübü</h3>
+                    <p>Web geliştirme, yapay zeka atölyeleri, hackathonlar ve sektör profesyonelleriyle söyleşiler düzenliyoruz.</p>
+                    <div class="club-meta">👥 420+ Aktif Üye • Teknoloji</div>
+                </article>
+
+                <article class="club-card">
+                    <div class="club-icon">🏔️</div>
+                    <h3>Doğa ve Gezi Kulübü</h3>
+                    <p>Hafta sonu doğa yürüyüşleri, kamp etkinlikleri ve çevre bilinci projeleriyle doğayla buluşuyoruz.</p>
+                    <div class="club-meta">👥 310+ Aktif Üye • Spor & Doğa</div>
+                </article>
+
+                <article class="club-card">
+                    <div class="club-icon">🎨</div>
+                    <h3>Sanat ve Fotoğrafçılık Kulübü</h3>
+                    <p>Kampüs sergileri, analog/dijital fotoğrafçılık gezileri ve yaratıcı tasarım atölyeleri gerçekleştiriyoruz.</p>
+                    <div class="club-meta">👥 265+ Aktif Üye • Kültür & Sanat</div>
+                </article>
+            </div>
+
+            <section class="media-showcase" aria-label="Kulüp Tanıtım Videosu">
+                <div class="media-info">
+                    <h3>Kampüs Kulüpleri Tanıtım Filmi</h3>
+                    <p>Geçtiğimiz dönem gerçekleştirdiğimiz hackathon, doğa kampı ve sanat sergilerinden kısa kesitleri izleyin.</p>
+                    <ul style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.8;">
+                        <li>✓ Yılda 40+ aktif kampüs etkinliği</li>
+                        <li>✓ Sertifikalı eğitim ve atölye programları</li>
+                        <li>✓ Yeni arkadaşlıklar ve proje ekipleri</li>
+                    </ul>
+                </div>
+                <div class="media-player">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎬</div>
+                    <strong>2026-2027 Kulüp Tanıtım Önizlemesi</strong>
+                    <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 0.3rem;">
+                        Kampüs içi tanıtım videosu (Simülasyon Oynatıcı)
+                    </p>
+                </div>
+            </section>
+
+            <div class="section-header">
+                <h2>Haftalık Etkinlik Takvimi</h2>
+                <p>Bu hafta kampüste gerçekleşecek öne çıkan etkinliklerin özet programı.</p>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tarih & Saat</th>
+                            <th>Etkinlik Adı</th>
+                            <th>Düzenleyen Kulüp</th>
+                            <th>Konum</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>14 Aralık • 14:00</td>
+                            <td>Modern Web & JS Atölyesi</td>
+                            <td>Yazılım ve Yapay Zeka</td>
+                            <td>B Blok Lab-2</td>
+                            <td><span class="status-badge status-open">Kayıt Açık</span></td>
+                        </tr>
+                        <tr>
+                            <td>16 Aralık • 16:30</td>
+                            <td>Kampüs Fotoğraf Yürüyüşü</td>
+                            <td>Sanat ve Fotoğrafçılık</td>
+                            <td>Ana Bahçe</td>
+                            <td><span class="status-badge status-open">Kayıt Açık</span></td>
+                        </tr>
+                        <tr>
+                            <td>19 Aralık • 09:00</td>
+                            <td>Belgrad Ormanı Doğa Yürüyüşü</td>
+                            <td>Doğa ve Gezi Kulübü</td>
+                            <td>Kuzey Kapısı</td>
+                            <td><span class="status-badge status-soon">Son 5 Kontenjan</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="etkinlikler" class="page-section" aria-labelledby="events-heading">
+            <div class="section-header">
+                <h2 id="events-heading">Tüm Etkinlikler</h2>
+                <p>Kategori seçerek veya arama yaparak ilgini çeken etkinlikleri filtrele ve favorilerine ekle.</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="category-filters" role="group" aria-label="Kategori Filtreleri">
+                    <button class="filter-btn active" data-category="Tümü">Tümü</button>
+                    <button class="filter-btn" data-category="Teknoloji">Teknoloji</button>
+                    <button class="filter-btn" data-category="Kültür & Sanat">Kültür & Sanat</button>
+                    <button class="filter-btn" data-category="Spor & Doğa">Spor & Doğa</button>
+                </div>
+
+                <div class="search-box">
+                    <label for="event-search" style="display: none;">Etkinlik Ara</label>
+                    <input type="text" id="event-search" placeholder="Etkinlik veya kulüp ara...">
+                </div>
+            </div>
+
+            <div id="events-container" class="events-grid">
+                <p>Etkinlikler yükleniyor...</p>
+            </div>
+        </section>
+
+        <section id="uyelik" class="page-section" aria-labelledby="membership-heading">
+            <div class="section-header">
+                <h2 id="membership-heading">Üyelik Başvurusu ve Favorilerim</h2>
+                <p>Favori etkinliklerini yönet veya kulüplerimize katılmak için başvuru formunu doldur.</p>
+            </div>
+
+            <div class="portal-split">
+                <div class="favorites-panel">
+                    <h3>Favori Etkinliklerim (<span id="fav-panel-count">0</span>)</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                        Tarayıcınızda (LocalStorage) güvenle saklanır.
+                    </p>
+                    <div id="favorites-list" class="favorites-list">
+                    </div>
+                </div>
+
+                <div class="form-panel">
+                    <h3>Kulüp Üyelik Başvuru Formu</h3>
+                    <form id="membership-form" novalidate style="margin-top: 1rem;">
+                        <div class="form-group">
+                            <label for="full-name">Ad Soyad *</label>
+                            <input type="text" id="full-name" name="fullName" placeholder="Örn: Ahmet Yılmaz" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-id">Öğrenci Numarası (9 Haneli) *</label>
+                            <input type="text" id="student-id" name="studentId" placeholder="Örn: 241601001" maxlength="9" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Üniversite E-posta Adresi *</label>
+                            <input type="email" id="email" name="email" placeholder="ornek@esenyurt.edu.tr" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="club-select">Katılmak İstediğiniz Kulüp *</label>
+                            <select id="club-select" name="club" required>
+                                <option value="">-- Kulüp Seçiniz --</option>
+                                <option value="Yazılım ve Yapay Zeka Kulübü">Yazılım ve Yapay Zeka Kulübü</option>
+                                <option value="Doğa ve Gezi Kulübü">Doğa ve Gezi Kulübü</option>
+                                <option value="Sanat ve Fotoğrafçılık Kulübü">Sanat ve Fotoğrafçılık Kulübü</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interests">İlgi Alanları / Notunuz</label>
+                            <textarea id="interests" name="interests" rows="3" placeholder="Kısaca ilgi alanlarınızdan bahsedin..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-submit">Başvuruyu Gönder</button>
+
+                        <div id="form-feedback" class="form-feedback" role="alert"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 ÜniPortal - Etkinlik ve Kulüp Portalı | Web Tasarımı ve Programlama I Dönem Projesi</p>
+    </footer>
+
+    <script>
+        let allEvents = [];
+        let activeCategory = 'Tümü';
+        let searchQuery = '';
+
+        let favoriteIds = JSON.parse(localStorage.getItem('uniportal_favorites')) || [];
+
+        const mockEventsJSON = [
+            {
+                id: 1,
+                title: "Modern Web & JavaScript Atölyesi",
+                category: "Teknoloji",
+                date: "14 Aralık 2026 • 14:00",
+                club: "Yazılım ve Yapay Zeka Kulübü",
+                description: "HTML5, CSS3 ve modern JavaScript ile sıfırdan etkileşimli web uygulaması geliştiriyoruz.",
+                image: "https://placehold.co/600x360/2563eb/ffffff?text=Web+ve+JS+Atolyesi"
+            },
+            {
+                id: 2,
+                title: "Kampüs Fotoğrafçılık Yürüyüşü",
+                category: "Kültür & Sanat",
+                date: "16 Aralık 2026 • 16:30",
+                club: "Sanat ve Fotoğrafçılık Kulübü",
+                description: "Doğal ışık kullanımı ve kompozisyon tekniklerini kampüs bahçesinde uygulamalı öğrenin.",
+                image: "https://placehold.co/600x360/db2777/ffffff?text=Fotograf+Yuruyusu"
+            },
+            {
+                id: 3,
+                title: "Belgrad Ormanı Doğa Yürüyüşü",
+                category: "Spor & Doğa",
+                date: "19 Aralık 2026 • 09:00",
+                club: "Doğa ve Gezi Kulübü",
+                description: "Hafta sonu temiz hava, 8 km'lik parkur yürüyüşü ve doğa fotoğrafçılığı etkinliği.",
+                image: "https://placehold.co/600x360/16a34a/ffffff?text=Doga+Yuruyusu"
+            },
+            {
+                id: 4,
+                title: "Yapay Zeka ve Kariyer Söyleşisi",
+                category: "Teknoloji",
+                date: "22 Aralık 2026 • 15:00",
+                club: "Yazılım ve Yapay Zeka Kulübü",
+                description: "Sektör uzmanlarıyla yapay zeka mühendisliği ve staj fırsatları üzerine soru-cevap.",
+                image: "https://placehold.co/600x360/4f46e5/ffffff?text=Yapay+Zeka+Soylesisi"
+            },
+            {
+                id: 5,
+                title: "Kış Sergisi: Öğrenci Eserleri",
+                category: "Kültür & Sanat",
+                date: "25 Aralık 2026 • 13:00",
+                club: "Sanat ve Fotoğrafçılık Kulübü",
+                description: "Öğrencilerimizin dönem boyunca hazırladığı resim ve dijital tasarım eserlerinin sergisi.",
+                image: "https://placehold.co/600x360/9333ea/ffffff?text=Kis+Sanat+Sergisi"
+            }
+        ];
+
+        async function fetchEvents() {
+            const container = document.getElementById('events-container');
+            try {
+                const blob = new Blob([JSON.stringify(mockEventsJSON)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error('Etkinlik verileri alınamadı.');
+                }
+
+                allEvents = await response.json();
+                URL.revokeObjectURL(url);
+
+                renderEvents();
+                renderFavorites();
+            } catch (error) {
+                console.error('Fetch Hatası:', error);
+                container.innerHTML = `<p style="color: var(--error-text);">Etkinlikler yüklenirken bir hata oluştu. Lütfen daha sonra tekrar deneyin.</p>`;
+            }
+        }
+
+        function navigateTo(sectionId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.target === sectionId);
+            });
+
+            document.getElementById('nav-links').classList.remove('open');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('hamburger-btn').addEventListener('click', () => {
+            document.getElementById('nav-links').classList.toggle('open');
+        });
+
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        if (localStorage.getItem('uniportal_theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggleBtn.textContent = '☀️';
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('uniportal_theme', isDark ? 'dark' : 'light');
+            themeToggleBtn.textContent = isDark ? '☀️' : '🌙';
+        });
+
+        function renderEvents() {
+            const container = document.getElementById('events-container');
+            container.innerHTML = '';
+
+            const filtered = allEvents.filter(ev => {
+                const matchesCategory = activeCategory === 'Tümü' || ev.category === activeCategory;
+                const matchesSearch = ev.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      ev.club.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-secondary);">Aradığınız kriterlere uygun etkinlik bulunamadı.</p>`;
+                return;
+            }
+
+            filtered.forEach(ev => {
+                const isFav = favoriteIds.includes(ev.id);
+                const card = document.createElement('article');
+                card.className = 'event-card';
+                card.innerHTML = `
+                    <img src="${ev.image}" alt="${ev.title} görseli" class="event-img">
+                    <div class="event-body">
+                        <span class="event-category">${ev.category}</span>
+                        <h3 class="event-title">${ev.title}</h3>
+                        <div class="event-meta">📅 ${ev.date} <br> 🏛️ ${ev.club}</div>
+                        <p class="event-desc">${ev.description}</p>
+                        <button class="btn-fav ${isFav ? 'is-fav' : ''}" onclick="toggleFavorite(${ev.id})">
+                            ${isFav ? '★ Favorilerden Çıkar' : '☆ Favorilere Ekle'}
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                activeCategory = e.target.dataset.category;
+                renderEvents();
+            });
+        });
+
+        document.getElementById('event-search').addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            renderEvents();
+        });
+
+        function toggleFavorite(eventId) {
+            if (favoriteIds.includes(eventId)) {
+                favoriteIds = favoriteIds.filter(id => id !== eventId);
+            } else {
+                favoriteIds.push(eventId);
+            }
+            localStorage.setItem('uniportal_favorites', JSON.stringify(favoriteIds));
+            renderEvents();
+            renderFavorites();
+        }
+
+        function renderFavorites() {
+            const favList = document.getElementById('favorites-list');
+            const navCount = document.getElementById('nav-fav-count');
+            const panelCount = document.getElementById('fav-panel-count');
+
+            navCount.textContent = favoriteIds.length;
+            panelCount.textContent = favoriteIds.length;
+
+            const favEvents = allEvents.filter(ev => favoriteIds.includes(ev.id));
+
+            if (favEvents.length === 0) {
+                favList.innerHTML = `<p style="color: var(--text-secondary); font-size: 0.92rem;">Henüz favori etkinliğiniz yok. Etkinlikler sayfasından ekleyebilirsiniz.</p>`;
+                return;
+            }
+
+            favList.innerHTML = '';
+            favEvents.forEach(ev => {
+                const item = document.createElement('div');
+                item.className = 'fav-item';
+                item.innerHTML = `
+                    <div class="fav-item-info">
+                        <h4>${ev.title}</h4>
+                        <span>${ev.date} • ${ev.club}</span>
+                    </div>
+                    <button class="btn-remove" onclick="toggleFavorite(${ev.id})">Kaldır</button>
+                `;
+                favList.appendChild(item);
+            });
+        }
+
+        document.getElementById('membership-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('full-name').value.trim();
+            const studentId = document.getElementById('student-id').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const club = document.getElementById('club-select').value;
+            const feedback = document.getElementById('form-feedback');
+
+            feedback.className = 'form-feedback';
+            feedback.textContent = '';
+
+            if (!fullName || !studentId || !email || !club) {
+                feedback.classList.add('error');
+                feedback.textContent = 'Lütfen tüm zorunlu (*) alanları doldurunuz.';
+                return;
+            }
+
+            const studentIdRegex = /^\d{9}$/;
+            if (!studentIdRegex.test(studentId)) {
+                feedback.classList.add('error');
+                feedback.textContent = 'Öğrenci numarası tam olarak 9 rakamdan oluşmalıdır.';
+                return;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                feedback.classList.add('error');
+                feedback.textContent = 'Lütfen geçerli bir e-posta adresi giriniz.';
+                return;
+            }
+
+            feedback.classList.add('success');
+            feedback.textContent = `Tebrikler ${fullName}! "${club}" üyelik başvurunuz başarıyla alınmıştır.`;
+            this.reset();
+        });
+
+        window.addEventListener('DOMContentLoaded', fetchEvents);
+    </script>
+</body>
+</html>
